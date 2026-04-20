@@ -1,0 +1,45 @@
+{
+  "name": "oriongx",
+  "version": "1.0.0",
+  "description": "OrionGx Desktop Browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "browser",
+    "electron"
+  ],
+  "author": "OraisonTech",
+  "license": "ISC",
+  "build": {
+    "appId": "com.oraisontech.oriongx",
+    "productName": "OrionGx",
+    "copyright": "Copyright © 2026 OraisonTech",
+    "win": {
+      "target": ["nsis"],
+      "forceCodeSigning": false,
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "systeminformation": "^5.31.5"
+  },
+  "devDependencies": {
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1"
+  }
+}

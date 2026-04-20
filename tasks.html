@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de Tareas - OrionGx</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .data-table th, .data-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        .data-table th { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; }
+        .data-table td { color: #fff; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1><ion-icon name="stats-chart-outline"></ion-icon> Administrador de Tareas OrionGx</h1>
+    </div>
+    
+    <div class="content-area">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>PID</th>
+                    <th>Tipo de Proceso</th>
+                    <th>Memoria RAM</th>
+                    <th>Uso de CPU</th>
+                </tr>
+            </thead>
+            <tbody id="tasks-table-body">
+                <tr><td colspan="4" class="empty-state">Cargando procesos...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="tasks.js"></script>
+</body>
+</html>

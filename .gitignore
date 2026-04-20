@@ -1,0 +1,27 @@
+# Dependencias (se regeneran con npm install)
+node_modules/
+
+# Archivos de compilación
+dist/
+
+# Base de datos local (datos personales del desarrollador)
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+npm-debug.log*
+*.log
+
+# Variables de entorno
+.env
+.env.local
+
+# Cache del sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.kilocode/

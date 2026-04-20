@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orion Run - Offline</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a1a;
+            color: #00d2ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            user-select: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 0 0 15px #00d2ff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            color: #9fa0b5;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        #game-wrapper {
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+        }
+
+        canvas {
+            display: block;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hud {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px #00d2ff;
+        }
+        
+        #game-over-screen {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 10, 20, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        #game-over-screen.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .game-over-title {
+            font-size: 3rem;
+            color: #ff3b3b;
+            text-shadow: 0 0 20px rgba(255, 59, 59, 0.6);
+            margin: 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .restart-msg {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .instruction {
+            margin-top: 25px;
+            color: #9fa0b5;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        kbd {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            color: #fff;
+            font-family: inherit;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Orion Run</h1>
+        <p>Conexión principal perdida. Iniciando simulador de evasión.</p>
+    </div>
+
+    <div id="game-wrapper">
+        <canvas id="gameCanvas" width="800" height="350"></canvas>
+        <div class="hud">SCORE <span id="scoreVal">0</span></div>
+        <div id="game-over-screen">
+            <h2 class="game-over-title">SYSTEM FAILURE</h2>
+            <div class="restart-msg">Presiona <kbd>ESPACIO</kbd> para intentar de nuevo</div>
+        </div>
+    </div>
+
+    <div class="instruction">
+        Presiona <kbd>Espacio</kbd> o <kbd>↑</kbd> para activar propulsores.
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('scoreVal');
+        const gameOverScreen = document.getElementById('game-over-screen');
+
+        // Game Configuration
+        let GAME_SPEED = 6;
+        let GRAVITY = 0.6;
+        let JUMP_FORCE = -10.5;
+        
+        let frames = 0;
+        let state = { current: 0, getReady: 0, game: 1, over: 2 };
+        let currentState = state.getReady;
+        let score = 0;
+
+        // Visuals
+        const colorPrimary = '#00d2ff';
+        const colorDanger = '#ff3b3b';
+
+        // Listeners
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.code === 'ArrowUp') {
+                if (currentState === state.game) {
+                    player.jump();
+                } else {
+                    resetGame();
+                    currentState = state.game;
+                }
+            }
+        });
+        
+        document.addEventListener('mousedown', () => {
+            if (currentState === state.game) {
+                player.jump();
+            } else {
+                resetGame();
+                currentState = state.game;
+            }
+        });
+
+        // Background Starfield
+        const bg = {
+            stars: [],
+            init() {
+                for(let i = 0; i < 50; i++) {
+                    this.stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 2,
+                        speed: Math.random() * 2 + 0.5
+                    });
+                }
+            },
+            draw() {
+                ctx.fillStyle = '#ffffff';
+                this.stars.forEach(star => {
+                    ctx.globalAlpha = star.size / 2;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1.0;
+            },
+            update() {
+                if(currentState !== state.game) return;
+                this.stars.forEach(star => {
+                    star.x -= star.speed * (GAME_SPEED / 5);
+                    if (star.x < 0) {
+                        star.x = canvas.width;
+                        star.y = Math.random() * canvas.height;
+                    }
+                });
+            }
+        };
+
+        // Floor
+        const floor = {
+            y: canvas.height - 20,
+            draw() {
+                ctx.fillStyle = '#111';
+                ctx.fillRect(0, this.y, canvas.width, 20);
+                
+                // Tech line
+                ctx.strokeStyle = colorPrimary;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, this.y);
+                ctx.lineTo(canvas.width, this.y);
+                ctx.stroke();
+
+                // Grid effect
+                ctx.strokeStyle = 'rgba(0, 210, 255, 0.2)';
+                ctx.lineWidth = 1;
+                let offset = (frames * GAME_SPEED) % 40;
+                for(let i = -offset; i < canvas.width; i+= 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(i, this.y);
+                    ctx.lineTo(i - 20, canvas.height);
+                    ctx.stroke();
+                }
+            }
+        };
+
+        // Player Ship
+        const player = {
+            x: 80,
+            y: 0,
+            width: 34,
+            height: 34,
+            velocity: 0,
+            jump() {
+                this.velocity = JUMP_FORCE;
+            },
+            draw() {
+                ctx.save();
+                ctx.translate(this.x + this.width/2, this.y + this.height/2);
+                
+                // Tilt based on velocity
+                let rotation = this.velocity * 0.05;
+                if(rotation > 0.5) rotation = 0.5;
+                ctx.rotate(rotation);
+
+                // Body (Triangle Ship)
+                ctx.fillStyle = colorPrimary;
+                ctx.shadowColor = colorPrimary;
+                ctx.shadowBlur = 15;
+                ctx.beginPath();
+                ctx.moveTo(15, 0); // Nose
+                ctx.lineTo(-15, -15); // Top wing
+                ctx.lineTo(-10, 0); // Tail engine
+                ctx.lineTo(-15, 15); // Bottom wing
+                ctx.closePath();
+                ctx.fill();
+
+                // Engine flame if jumping/floating
+                if (currentState === state.game) {
+                    ctx.fillStyle = '#ff7b00';
+                    ctx.shadowColor = '#ff7b00';
+                    ctx.beginPath();
+                    ctx.moveTo(-12, -5);
+                    ctx.lineTo(-12 - (Math.random() * 15 + 10), 0);
+                    ctx.lineTo(-12, 5);
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+            },
+            update() {
+                if (currentState !== state.game) return;
+
+                this.velocity += GRAVITY;
+                this.y += this.velocity;
+
+                let groundLevel = floor.y - this.height;
+                // Collision with floor
+                if (this.y >= groundLevel) {
+                    this.y = groundLevel;
+                    this.velocity = 0;
+                }
+                
+                // Ceiling bound
+                if (this.y < 0) {
+                    this.y = 0;
+                    this.velocity = 0;
+                }
+            }
+        };
+
+        // Obstacles (Asteroids/Pillars)
+        const obstacles = {
+            list: [],
+            draw() {
+                this.list.forEach(obs => {
+                    ctx.fillStyle = colorDanger;
+                    ctx.shadowColor = colorDanger;
+                    ctx.shadowBlur = 10;
+                    
+                    // Draw geometric pillar
+                    ctx.beginPath();
+                    ctx.rect(obs.x, obs.y, obs.w, obs.h);
+                    ctx.fill();
+                    
+                    // Inner stroke for tech look
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(obs.x + 2, obs.y + 2, obs.w - 4, obs.h - 4);
+                });
+                ctx.shadowBlur = 0;
+            },
+            update() {
+                if (currentState !== state.game) return;
+
+                // Create new obstacles
+                if (frames % 80 === 0 && Math.random() > 0.3) {
+                    let minH = 30;
+                    let maxH = 120;
+                    let height = Math.floor(Math.random() * (maxH - minH + 1) + minH);
+                    
+                    // Sometimes spawn top obstacles instead of bottom
+                    let isTop = Math.random() > 0.6;
+                    
+                    this.list.push({
+                        x: canvas.width,
+                        y: isTop ? 0 : floor.y - height,
+                        w: 30,
+                        h: height,
+                        passed: false
+                    });
+                }
+
+                // Move and collision check
+                for(let i = 0; i < this.list.length; i++) {
+                    let obs = this.list[i];
+                    obs.x -= GAME_SPEED;
+
+                    // Collision checking using AABB
+                    // Shrink hitbox slightly for fairness
+                    let pHitX = player.x + 5;
+                    let pHitY = player.y + 5;
+                    let pHitW = player.width - 10;
+                    let pHitH = player.height - 10;
+
+                    if (pHitX < obs.x + obs.w &&
+                        pHitX + pHitW > obs.x &&
+                        pHitY < obs.y + obs.h &&
+                        pHitY + pHitH > obs.y) {
+                        
+                        // GAME OVER
+                        currentState = state.over;
+                        gameOverScreen.classList.add('visible');
+                    }
+                    
+                    // Score counting
+                    if(obs.x + obs.w < player.x && !obs.passed) {
+                        score++;
+                        scoreEl.innerText = score;
+                        obs.passed = true;
+                        
+                        // Increase speed gradually
+                        if(score % 10 === 0) GAME_SPEED += 0.5;
+                    }
+
+                    // Remove off-screen obstacles
+                    if (obs.x + obs.w < 0) {
+                        this.list.shift();
+                        i--;
+                    }
+                }
+            }
+        };
+
+        function drawHome() {
+            ctx.fillStyle = 'rgba(255,255,255,0.7)';
+            ctx.font = '20px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Presiona ESPACIO para despegar', canvas.width/2, canvas.height/2);
+        }
+
+        function resetGame() {
+            player.y = floor.y - player.height;
+            player.velocity = 0;
+            obstacles.list = [];
+            score = 0;
+            scoreEl.innerText = score;
+            GAME_SPEED = 6;
+            gameOverScreen.classList.remove('visible');
+            frames = 0;
+        }
+
+        // Main Draw
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            bg.draw();
+            floor.draw();
+            obstacles.draw();
+            player.draw();
+            
+            if(currentState === state.getReady) {
+                drawHome();
+            }
+        }
+
+        // Main Update
+        function update() {
+            bg.update();
+            player.update();
+            obstacles.update();
+        }
+
+        // Game Loop
+        function loop() {
+            update();
+            draw();
+            frames++;
+            requestAnimationFrame(loop);
+        }
+
+        // Init
+        bg.init();
+        player.y = floor.y - player.height; // start sitting on floor
+        loop();
+
+        // Autoreload on connection restore
+        window.addEventListener('online', () => {
+            window.location.reload(); 
+        });
+    </script>
+</body>
+</html>

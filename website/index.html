@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrionGx - El Navegador Cuántico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <ion-icon name="planet-outline"></ion-icon>
+            Orion<span>Gx</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Características</a>
+            <a href="#mobile">Móvil</a>
+            <a href="#download" class="btn-nav">Descargar</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">V 1.0.0 Stable</div>
+            <h1>Navega a la velocidad de la <span class="text-glow">Luz</span>.</h1>
+            <p>El primer navegador cuántico diseñado para privacidad absoluta, cero distracciones y rendimiento ilimitado. Construido sobre Electron para escritorio y algoritmos nativos para tu móvil.</p>
+            
+            <div class="cta-group">
+                <a href="#" class="btn btn-primary"><ion-icon name="logo-windows"></ion-icon> Windows (64-bit)</a>
+                <a href="#" class="btn btn-secondary"><ion-icon name="logo-tux"></ion-icon> Linux (.deb)</a>
+                <a href="#" class="btn btn-secondary"><ion-icon name="logo-apple"></ion-icon> macOS</a>
+            </div>
+            
+            <p class="platforms-sub">Disponible también para smartphones. Requisitos mínimos del sistema ›</p>
+        </div>
+        <div class="hero-image">
+            <div class="glow-orb"></div>
+            <img src="assets/hero_desktop.png" alt="OrionGx Desktop Interface">
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="section-title">
+            <h2>Poder Ilimitado. <br>Control Total.</h2>
+        </div>
+        <div class="grid">
+            <div class="feature-card">
+                <div class="icon-box"><ion-icon name="hardware-chip-outline"></ion-icon></div>
+                <h3>Arquitectura Zero-Delay</h3>
+                <p>Nuestra interfaz elimina el bloqueo visual ("Widget Freezes"), garantizando cargas paralelelas instantáneas, reduciendo tu latencia radicalmente.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+                <h3>Shadow Privacy Shield</h3>
+                <p>Inmunidad frente a rastreadores de datos. El motor bloquea telemetría a nivel socket y posee una bóveda AES-256 local para tus contraseñas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><ion-icon name="game-controller-outline"></ion-icon></div>
+                <h3>God Mode (Overlay)</h3>
+                <p>¿Juegas mientras navegas? El estrangulador limitará los procesos en segundo plano a 30 FPS y suspenderá memoria temporal agresivamente.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><ion-icon name="apps-outline"></ion-icon></div>
+                <h3>SidePanel Universal</h3>
+                <p>Discord, WhatsApp, Spotify y Gemini integrados fluidamente como nativos sin consumir RAM gracias a nuestra tecnología Lazy-Loading.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="mobile" class="mobile-section">
+        <div class="mobile-image">
+            <div class="glow-orb magenta"></div>
+            <img src="assets/hero_mobile.png" alt="OrionGx Mobile App">
+        </div>
+        <div class="mobile-content">
+            <h2>OrionGx en tu bolsillo.</h2>
+            <p>Sincronización milimétrica. Toda tu velocidad, temas y tú bóveda de seguridad transferidos sin fricción a tu smartphone mediante tecnología PWA/Capacitor.</p>
+            
+            <div class="cta-group mobile-stores">
+                <a href="#" class="store-btn">
+                    <ion-icon name="logo-google-playstore"></ion-icon>
+                    <div class="store-texts">
+                        <span>Disponible en</span>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+                <a href="#" class="store-btn">
+                    <ion-icon name="logo-apple-appstore"></ion-icon>
+                    <div class="store-texts">
+                        <span>Descárgalo en la</span>
+                        <strong>App Store</strong>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="brand">
+                <div class="logo">
+                    <ion-icon name="planet-outline"></ion-icon>
+                    Orion<span>Gx</span>
+                </div>
+                <p>Construido para el futuro del internet.</p>
+            </div>
+            
+            <div class="contact-info" style="font-size:0.85rem; color:var(--text-muted);">
+                <p style="margin-bottom:5px; color:#fff; font-weight:600;">Oraison Tech</p>
+                <p style="margin-bottom:3px;"><ion-icon name="mail-outline"></ion-icon> oraisontech2@gmail.com</p>
+                <p><ion-icon name="call-outline"></ion-icon> +1 (829) 274-2131</p>
+            </div>
+            
+            <div class="legal-links" style="display:flex; gap:20px; margin-top:20px; font-size:0.9rem;">
+                <a href="privacy.html" style="color:var(--text-muted); text-decoration:none;">Política de Privacidad</a>
+                <a href="terms.html" style="color:var(--text-muted); text-decoration:none;">Términos y Condiciones</a>
+            </div>
+
+            <div class="socials">
+                <a href="#"><ion-icon name="logo-github"></ion-icon></a>
+                <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                <a href="#"><ion-icon name="logo-discord"></ion-icon></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 OrionGx Framework. Todos los derechos reservados.
+        </div>
+    </footer>
+</body>
+</html>

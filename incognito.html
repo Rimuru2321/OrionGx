@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrionGx - Incógnito</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for modern icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    
+    <!-- Titlebar & Tabs -->
+    <header class="titlebar">
+        <div class="drag-region"></div>
+        <div class="tabs-container" id="tabs-container">
+            <!-- Tabs injected via JS -->
+            <button class="add-tab-btn" id="add-tab-btn" title="New Tab"><ion-icon name="add"></ion-icon></button>
+        </div>
+        <div class="window-controls">
+            <button id="btn-min" class="win-btn"><ion-icon name="remove-outline"></ion-icon></button>
+            <button id="btn-max" class="win-btn"><ion-icon name="square-outline"></ion-icon></button>
+            <button id="btn-close" class="win-btn win-close"><ion-icon name="close-outline"></ion-icon></button>
+        </div>
+    </header>
+
+    <!-- Root App Layout -->
+    <div class="app-root">
+        <!-- Vertical Sidebar (Opera Style) -->
+        <aside class="sidebar-nav" style="display: none !important;">
+            <div class="sidebar-top">
+                <button id="side-btn-notes" title="Notas rápidas"><ion-icon name="document-text-outline"></ion-icon></button>
+                <button id="side-btn-calc" title="Calculadora"><ion-icon name="calculator-outline"></ion-icon></button>
+                <button id="side-btn-history" title="Historial"><ion-icon name="time-outline"></ion-icon></button>
+                <button id="side-btn-tasks" title="Administrador de Tareas"><ion-icon name="stats-chart-outline"></ion-icon></button>
+                <button id="side-btn-ai" title="Asistente IA Gemini"><ion-icon name="sparkles-outline"></ion-icon></button>
+            </div>
+            <div class="sidebar-bottom">
+                <button id="side-btn-settings" title="Configuración"><ion-icon name="settings-outline"></ion-icon></button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Navigation Bar -->
+            <nav class="navbar">
+                <div class="nav-group nav-controls">
+                    <button id="btn-toggle-sidebar" title="Alternar Menú Lateral" style="display: none !important;"><ion-icon name="menu-outline"></ion-icon></button>
+                    <button id="btn-back" title="Back"><ion-icon name="arrow-back-outline"></ion-icon></button>
+                    <button id="btn-forward" title="Forward"><ion-icon name="arrow-forward-outline"></ion-icon></button>
+                    <button id="btn-reload" title="Reload"><ion-icon name="refresh-outline"></ion-icon></button>
+                    <button id="btn-home" title="Home"><ion-icon name="home-outline"></ion-icon></button>
+                </div>
+
+                <div class="nav-group url-group">
+                    <div class="search-engine-selector" title="Select Search Engine">
+                        <img src="https://www.google.com/favicon.ico" id="current-se-icon" width="16" height="16">
+                    </div>
+                    <div class="ssl-icon">
+                        <ion-icon name="lock-closed"></ion-icon>
+                    </div>
+                    <input type="text" class="url-input" id="url-input" placeholder="Search or enter web address..." autocomplete="off">
+                    <button class="bookmark-btn" title="Bookmark this tab"><ion-icon name="star-outline"></ion-icon></button>
+                    <button id="btn-screenshot" title="Capture Screenshot"><ion-icon name="camera-outline"></ion-icon></button>
+                </div>
+
+                <div class="nav-group right-controls">
+                    <button id="btn-exit-incognito" class="btn btn-danger" style="background: #e74c3c; color: white; border: none; padding: 5px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; height: 30px; font-size: 0.9rem;"><ion-icon name="exit-outline"></ion-icon> Salir</button>
+                    <button id="btn-gaming-mode" class="gaming-btn" title="Gaming Mode (Overlay)" style="display: none !important;"><ion-icon name="game-controller-outline"></ion-icon></button>
+                    <button id="btn-extensions" title="Extensions" style="display: none !important;"><ion-icon name="extension-puzzle-outline"></ion-icon></button>
+                    <button id="btn-menu" title="Menu" style="display: none !important;"><ion-icon name="ellipsis-vertical"></ion-icon></button>
+                </div>
+
+                <!-- 3-Dot Options Menu Panel -->
+                <div id="options-menu" class="options-menu hidden">
+                    <div class="menu-item" id="menu-incognito"><ion-icon name="eye-off-outline"></ion-icon> Nueva Ventana Incógnito</div>
+                    <div class="menu-item" id="menu-history"><ion-icon name="time-outline"></ion-icon> Historial</div>
+                    <div class="menu-item" id="menu-downloads"><ion-icon name="download-outline"></ion-icon> Descargas</div>
+                    <div class="menu-item" id="menu-tasks"><ion-icon name="stats-chart-outline"></ion-icon> Administrador de Tareas</div>
+                    <div class="menu-item"><ion-icon name="bookmark-outline"></ion-icon> Favoritos</div>
+                    <hr class="menu-divider">
+                    <div class="menu-item"><ion-icon name="extension-puzzle-outline"></ion-icon> Extensiones</div>
+                    <div class="menu-item"><ion-icon name="color-palette-outline"></ion-icon> Temas y Apariencia</div>
+                    <hr class="menu-divider">
+                    <div class="menu-item"><ion-icon name="settings-outline"></ion-icon> Configuración</div>
+                    <div class="menu-item"><ion-icon name="information-circle-outline"></ion-icon> Acerca de OrionGx</div>
+                </div>
+            </nav>
+
+            <div class="app-viewport">
+                <main class="workspaces" id="workspaces">
+                    <!-- Overlays inside viewport to float over webview -->
+                    <!-- Gaming Performance Overlay -->
+                    <div id="gaming-overlay" class="gaming-overlay hidden">
+                        <div class="overlay-header">Performance Sync <ion-icon name="close" id="close-overlay"></ion-icon></div>
+                        <div class="overlay-grid">
+                            <div class="stat-box"><span>FPS</span><b id="stat-fps">60</b></div>
+                            <div class="stat-box"><span>RAM</span><b id="stat-ram">0 MB</b></div>
+                            <div class="stat-box"><span>CPU</span><b id="stat-cpu">0%</b></div>
+                            <div class="stat-box"><span>Ping</span><b id="stat-ping">0ms</b></div>
+                        </div>
+                    </div>
+
+                    <!-- Incognito Home Page -->
+                    <div class="home-page incognito-bg" id="home-page" style="background: #000; color: #fff;">
+                        <video id="live-wallpaper" autoplay loop muted style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1; display:none; opacity:1; pointer-events:none;"></video>
+                        <div class="home-logo" style="flex-direction: column; gap: 20px;">
+                            <ion-icon name="eye-off" class="logo-icon" style="color: #666; font-size: 6rem;"></ion-icon>
+                            <h1 style="font-size: 2.5rem; color: #ccc;">Estás en modo incógnito</h1>
+                        </div>
+                        <p style="text-align: center; max-width: 600px; color: #888; font-size: 1rem; line-height: 1.5; margin-bottom: 30px;">
+                            Ahora puedes navegar de forma privada. Otras personas que usen este dispositivo no verán tu actividad. Sin embargo, se guardarán tus descargas y marcadores.
+                        </p>
+                        <div class="home-search">
+                            <input type="text" id="home-search-input" placeholder="Buscar de forma privada o ingresar URL..." style="border-color: #555; background: rgba(255,255,255,0.05);">
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Floating Side Panel (Next to Sidebar) -->
+                <aside id="side-panel" class="side-panel collapsed" style="display: none !important;">
+                    <div class="side-panel-header">
+                        <span id="side-panel-title">Notas Orion</span>
+                        <div class="side-panel-tabs">
+                            <button class="side-tab-btn active" data-side="notes">Notas</button>
+                            <button class="side-tab-btn" data-side="calc">Calc</button>
+                            <button class="side-tab-btn" data-side="ai">Gemini</button>
+                        </div>
+                    </div>
+                    <div class="side-panel-content">
+                        <div id="side-notes" class="side-section active">
+                            <textarea id="notes-area" placeholder="Escribe tus notas aquí..."></textarea>
+                        </div>
+                        <div id="side-calc" class="side-section">
+                            <div class="calculator">
+                                <input type="text" id="calc-display" readonly value="0">
+                                <div class="calc-grid">
+                                    <button onclick="appendCalc('7')">7</button><button onclick="appendCalc('8')">8</button><button onclick="appendCalc('9')">9</button><button class="op" onclick="appendCalc('/')">/</button>
+                                    <button onclick="appendCalc('4')">4</button><button onclick="appendCalc('5')">5</button><button onclick="appendCalc('6')">6</button><button class="op" onclick="appendCalc('*')">*</button>
+                                    <button onclick="appendCalc('1')">1</button><button onclick="appendCalc('2')">2</button><button onclick="appendCalc('3')">3</button><button class="op" onclick="appendCalc('-')">-</button>
+                                    <button onclick="appendCalc('0')">0</button><button onclick="clearCalc()">C</button><button onclick="calcResult()">=</button><button class="op" onclick="appendCalc('+')">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="side-ai" class="side-section" style="padding: 0; min-height: 400px; height: 100%;">
+                            <webview id="webview-ai" src="about:blank" data-src="https://gemini.google.com/app" partition="incognito_gemini" style="width:100%; height:100%; border:none;"></webview>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals & Overlays -->
+    <!-- Modals moved to individual tabs/pages -->
+
+    <script>
+        window.IS_INCOGNITO = true;
+        // Emergency fallback - ensure basic functionality works
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.message);
+        });
+        
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('Unhandled promise rejection:', e.reason);
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temas y Apariencia - OrionGx</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .setting-group {
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .setting-group h2 { margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 20px; }
+        .theme-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+        .theme-btn { flex: 1; min-width: 140px; text-align: center; font-weight: bold; padding: 12px; }
+        .input-group { display: flex; gap: 10px; margin-top: 10px; }
+        .modal-input { flex-grow: 1; background: rgba(0,0,0,0.4); border: 1px solid var(--border); padding: 12px; border-radius: 6px; color: #fff; font-size: 0.95rem; outline: none; }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1><ion-icon name="color-palette-outline"></ion-icon> Apariencia y Temas</h1>
+    </div>
+    
+    <div class="content-area">
+        
+        <div class="setting-group">
+            <h2>Selecciona un tema visual (Color Base de Módulos)</h2>
+            <div class="theme-buttons">
+                <button class="btn btn-primary theme-btn" data-theme="space" style="background: #00d2ff; color: #000;">Espacio Profundo</button>
+                <button class="btn btn-primary theme-btn" data-theme="light" style="background: #e0e0e0; color: #000;">Space Light</button>
+                <button class="btn btn-primary theme-btn" data-theme="matrix" style="background: #00ff00; color: #000; font-family: monospace;">Sistema Matrix</button>
+                <button class="btn btn-primary theme-btn" data-theme="cyberpunk" style="background: #ff007f; color: #fff;">Cyberpunk V</button>
+                <button class="btn btn-primary theme-btn" data-theme="ocean" style="background: #006994; color: #fff;">Océano Profundo</button>
+                <button class="btn btn-primary theme-btn" data-theme="dracula" style="background: #bd93f9; color: #000;">Dracula Dark</button>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 15px;">El color base de la UI y el fondo se aplicarán al instante en todas las ventanas abiertas.</p>
+        </div>
+
+        <div class="setting-group">
+            <h2>Fondo de Pantalla de Inicio (Wallpaper)</h2>
+            <div class="input-group">
+                <input type="text" id="bg-url-input" placeholder="Ingresa URL de Imagen/GIF de internet" class="modal-input">
+                <button id="save-bg-btn" class="btn btn-primary">Aplicar URL</button>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button id="bg-file-btn" class="btn" style="flex: 1;"><ion-icon name="folder-open-outline"></ion-icon> Seleccionar desde PC</button>
+                <button id="clear-bg-btn" class="btn btn-danger" title="Restaurar predeterminado"><ion-icon name="trash"></ion-icon> Restaurar Fondo</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="themes.js"></script>
+</body>
+</html>

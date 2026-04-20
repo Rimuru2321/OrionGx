@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - OrionGx</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #36393f;
+            --bg-sidebar: #2f3136;
+            --bg-hover: #4f545c;
+            --text-normal: #dcddde;
+            --text-muted: #8e9297;
+            --text-header: #ffffff;
+            --accent: #5865f2;
+            --border: #202225;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-normal);
+            display: flex;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-links {
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-footer {
+            padding: 15px 10px;
+            border-top: 1px solid var(--border);
+            background-color: var(--bg-sidebar);
+            display: flex;
+            justify-content: center;
+        }
+
+        .sidebar-header {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            margin-bottom: 5px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-normal);
+            text-align: left;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-hover);
+            color: var(--text-header);
+            font-weight: 500;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex-grow: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+        }
+
+        .settings-section {
+            display: none;
+            max-width: 650px;
+        }
+        .settings-section.active {
+            display: block;
+        }
+
+        h1 {
+            color: var(--text-header);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 1rem;
+            color: var(--text-header);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .setting-info {
+            display: flex;
+            flex-direction: column;
+            padding-right: 15px;
+        }
+
+        .setting-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .setting-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Form elements */
+        select, input[type="text"] {
+            background-color: #202225;
+            border: 1px solid #202225;
+            color: var(--text-normal);
+            padding: 8px;
+            border-radius: 4px;
+            font-family: inherit;
+            outline: none;
+            width: 180px;
+            font-size: 0.9rem;
+        }
+        select:focus, input[type="text"]:focus {
+            border-color: var(--accent);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #72767d;
+            transition: .4s;
+            border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #3ba55c; }
+        input:checked + .slider:before { transform: translateX(16px); }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .btn:hover { background-color: #4752c4; }
+        .btn-danger { background-color: #ed4245; }
+        .btn-danger:hover { background-color: #c93b3e; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-links">
+            <div class="sidebar-header">Ajustes de Usuario</div>
+            <button class="tab-btn active" data-target="general">General y Búsqueda</button>
+            <button class="tab-btn" data-target="rendimiento">Rendimiento <span style="font-size:0.6rem; background:#e74c3c; color:#fff; padding:2px 4px; border-radius:3px; margin-left:5px;">PRO</span></button>
+            <button class="tab-btn" data-target="contrasenas">Caja Fuerte (Vault)</button>
+            <button class="tab-btn" data-target="descargas">Descargas</button>
+            <button class="tab-btn" data-target="privacidad">Privacidad y Datos</button>
+            <button class="tab-btn" data-target="extensiones">Extensiones y Arranque</button>
+            <button class="tab-btn" data-target="about">Acerca de</button>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button id="btn-relaunch" class="btn" style="width: 100%; padding: 12px; font-size: 1rem; font-weight: bold; background-color: #3ba55c; display: flex; align-items: center; justify-content: center; gap: 8px;">💾 Aplicar y Reiniciar</button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        
+        <!-- General Section -->
+        <div id="general" class="settings-section active">
+            <h1>General</h1>
+            
+            <h2>Motor de Búsqueda</h2>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Motor de búsqueda predeterminado</div>
+                    <div class="setting-desc">Se usa al escribir texto plano en la barra de URL.</div>
+                </div>
+                <select id="sel-search-engine">
+                    <option value="google">Google</option>
+                    <option value="bing">Bing</option>
+                    <option value="duckduckgo">DuckDuckGo</option>
+                    <option value="yahoo">Yahoo</option>
+                    <option value="brave">Brave Search</option>
+                    <option value="ecosia">Ecosia</option>
+                </select>
+            </div>
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Autocompletar búsquedas</div>
+                    <div class="setting-desc">Muestra sugerencias de tu historial.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="chk-autocomplete" checked disabled title="Pronto">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <h2>Accesibilidad Visual</h2>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Zoom por defecto</div>
+                    <div class="setting-desc">Ajusta el tamaño global de las páginas web (requiere reiniciar).</div>
+                </div>
+                <select id="sel-zoom">
+                    <option value="0.8">80%</option>
+                    <option value="0.9">90%</option>
+                    <option value="1.0">100%</option>
+                    <option value="1.1">110%</option>
+                    <option value="1.25">125%</option>
+                    <option value="1.5">150%</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Orion Dark Reader</div>
+                    <div class="setting-desc">Forzar modo oscuro inteligente en todas las páginas web (requiere recargar web / abrir nueva pestaña).</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="chk-dark-reader">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Downloads Section -->
+        <div id="descargas" class="settings-section">
+            <h1>Descargas</h1>
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Preguntar dónde guardar cada archivo</div>
+                    <div class="setting-desc">Si está desactivado, usará tu carpeta de Descargas por defecto de Windows.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="chk-ask-download">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Privacy Section -->
+        <div id="privacidad" class="settings-section">
+            <h1>Privacidad y Datos</h1>
+            
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Orion AdBlock Plus (Motor Interno)</div>
+                    <div class="setting-desc">Bloquea conexiones conocidas a servidores de telemetría y anuncios.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked disabled>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Orion Privacy Shield</div>
+                    <div class="setting-desc">Bloquea solicitudes de permisos de geolocalización y notificaciones.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="chk-privacy-shield" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <h2>Datos de Navegación</h2>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Borrar Historial</div>
+                    <div class="setting-desc">Eliminar de forma permanente el registro de visitas.</div>
+                </div>
+                <button class="btn btn-danger" id="btn-clear-history">Borrar Ahora</button>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Borrar Caché del Motor</div>
+                    <div class="setting-desc">Limpia cookies y el almacenamiento de caché interno del navegador.</div>
+                </div>
+                <button class="btn btn-danger" id="btn-clear-cache">Limpiar Caché</button>
+            </div>
+        </div>
+
+        <!-- Rendimiento Section -->
+        <div id="rendimiento" class="settings-section">
+            <h1>Rendimiento y Batería</h1>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Ahorro de Memoria Estricto</div>
+                    <div class="setting-desc">Mata los procesos de las pestañas en segundo plano tras 30 minutos de inactividad.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="chk-perf-mem">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Limitador de Tasa de Refresco (Batería)</div>
+                    <div class="setting-desc">Rebaja el renderizado de superposiciones y módulos pesados a 30 FPS para ahorrar CPU/Batería.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="chk-perf-batt">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Contraseñas (Vault) Section -->
+        <div id="contrasenas" class="settings-section">
+            <h1>Caja Fuerte (Vault)</h1>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Tus credenciales están protegidas localmente por cifrado de grado militar <strong style="color:var(--accent);">AES-256-GCM</strong> exclusivo de tu computadora.</p>
+            
+            <div style="background:#202225; padding:15px; border-radius:8px; margin-bottom:20px;">
+                <h3 style="margin-top:0; font-size:0.95rem;">Añadir Credencial</h3>
+                <div style="display:flex; gap:10px; margin-bottom:10px;">
+                    <input type="text" id="vault-site" placeholder="Sitio (ej. facebook.com)" style="flex:1;">
+                    <input type="text" id="vault-user" placeholder="Usuario / Correo" style="flex:1;">
+                    <input type="password" id="vault-pass" placeholder="Contraseña" style="flex:1; background:#121212; border:1px solid #121212; color:#fff; padding:8px; border-radius:4px; outline:none;">
+                </div>
+                <button id="btn-add-pass" class="btn" style="width:100%;">Guardar a la Bóveda</button>
+            </div>
+
+            <h2>Credenciales Almacenadas</h2>
+            <div id="passwords-list" style="display:flex; flex-direction:column; gap:8px;">
+                <!-- Rellenado por JS -->
+            </div>
+        </div>
+
+        <!-- Extensiones y Arranque Section -->
+        <div id="extensiones" class="settings-section">
+            <h1>Extensiones y Arranque</h1>
+            
+            <h2>Comportamiento al Iniciar</h2>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Al arrancar el navegador:</div>
+                    <div class="setting-desc">Personaliza si OrionGx recuerda donde te quedaste.</div>
+                </div>
+                <select id="sel-startup">
+                    <option value="new_tab">Abrir Nueva Pestaña (Limpio)</option>
+                    <option value="restore">Restaurar sesión anterior</option>
+                </select>
+            </div>
+
+            <h2>Extensiones de Desarrollador (Unpacked)</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:5px; margin-bottom:15px;">Añade funcionalidad extra desde carpetas locales en tu PC.</p>
+            
+            <div style="display:flex; gap:10px; margin-bottom:20px;">
+                <button id="btn-load-ext" class="btn" style="flex:1; background-color:#3ba55c;"><ion-icon name="folder-open"></ion-icon> Cargar extensión descomprimida...</button>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" class="settings-section">
+            <h1>Acerca de OrionGx</h1>
+            <div style="background-color: var(--bg-sidebar); padding: 20px; border-radius: 8px; text-align: center;">
+                <h2 style="border: none; margin-top: 0; font-size: 1.5rem; color: var(--accent);">OrionGx Browser</h2>
+                <p>Versión 1.0.0-stable</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Desarrollado para un rendimiento puro.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

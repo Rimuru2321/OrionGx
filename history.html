@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - OrionGx</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="page-header">
+        <h1><ion-icon name="time-outline"></ion-icon> Historial de Navegación</h1>
+        <div style="flex-grow: 1;"></div>
+        <button id="btn-clear" class="btn btn-danger"><ion-icon name="trash-outline"></ion-icon> Borrar Historial</button>
+    </div>
+    
+    <div class="content-area">
+        <div id="history-list" class="list-container">
+            <!-- Items injected by JS -->
+            <div class="empty-state">Cargando historial...</div>
+        </div>
+    </div>
+
+    <script src="history.js"></script>
+</body>
+</html>
